@@ -153,3 +153,19 @@ cubo <-
 
     return(list_rbind(lista_resumen))
   }
+
+#' Cubo sin filas vacías en las variables ni en el peso
+#'
+#' Quita las filas con un vacío (`NA` o `NaN`) en cualquiera de las columnas de
+#' `agregacion` o en `peso`, para que variables y factor de expansión tengan el
+#' mismo número de observaciones, y llama a [cubo()].
+#'
+#' @inheritParams cubo
+#' @return El mismo `tibble` que devuelve [cubo()].
+#' @export
+cubo_verificado <- function(tabla, grupo, agregacion, peso = NULL){
+
+  vacia <- Reduce(`|`, lapply(tabla[c(agregacion, peso)], is.na))
+
+  cubo(tabla[!vacia, , drop = FALSE], grupo, agregacion, peso)
+}
