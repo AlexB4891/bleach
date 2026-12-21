@@ -50,20 +50,14 @@ sumarizado <- function(tabla,grupo,variables,peso=NULL){
         ),
         .groups="drop")
     }else{
-
-      map(variables,
-          ~{
-
-            var <- .x
-
-            tabla[!is.na(tabla[[var]]), ] |>
-              dplyr::summarise(dplyr::across(dplyr::all_of(var),
-                                             ~sum(.x*.data[[peso]],na.rm = TRUE)),
-                               .groups="drop")
-
-          }) |>
-        reduce(full_join)
-
+      tabla %>%
+        dplyr::summarise(dplyr::across(dplyr::all_of(variables),
+                         #  list(suma =
+                         ~sum(.x*.data[[peso]],na.rm = TRUE)
+                         #  ,
+                         #       media = ~weighted.mean(x = .x, w = .data[[peso]],na.rm = TRUE))
+        ),
+        .groups="drop")
     }
 
 
